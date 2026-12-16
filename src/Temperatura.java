@@ -4,16 +4,28 @@ public class Temperatura {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        float temperatura;
+        System.out.println("Informe a temperatura em Celsius (°C):");
+        double celsius = scanner.nextDouble();
 
-        System.out.println("Informe a temperatura em Celcius (C°):");
-        temperatura = scanner.nextFloat();
+        System.out.println("Temperatura em Fahrenheit: " + paraFahrenheit(celsius) + " °F");
+        System.out.println("Temperatura em Kelvin: " + paraKelvin(celsius) + " K");
+        System.out.println("Temperatura em Réaumur: " + paraReaumur(celsius) + " °Ré");
+        System.out.println("Temperatura em Rankine: " + paraRankine(celsius) + " °Ra");
+    }
 
-        System.out.println("Temperatura em Fahrenheit: " + (temperatura * 1.8 + 32) + " F");
-        System.out.println("Temperatura em Kelvin: " + (temperatura + 273.15) + " K");
-        System.out.println("Temperatura em Réaumur: " + (temperatura * 0.8) + " Re");
-        System.out.println("Temperatura em Rankine: " + (temperatura * 1.8 + 32 + 459.67) + " Ra");
+    public static double paraFahrenheit(double celsius) {
+        return celsius * 1.8 + 32;
+    }
 
+    public static double paraKelvin(double celsius) {
+        return celsius + 273.15;
+    }
 
+    public static double paraReaumur(double celsius) {
+        return celsius * 0.8;
+    }
+
+    public static double paraRankine(double celsius) {
+        return paraFahrenheit(celsius) + 459.67;
     }
 }
