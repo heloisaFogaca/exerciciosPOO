@@ -4,20 +4,26 @@ public class MediaMat {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        float media= 0, nota=0, total=0;
-        String nome;
-
         System.out.println("Informe o nome do(a) aluno(a):");
-        nome = scanner.nextLine();
+        String nome = scanner.nextLine();
 
-        for(int i=1; i<5; i++){
-            System.out.println("Informe a nota número " + i + " do aluno");
-            nota = scanner.nextFloat();
-            total += nota;
+        double[] notas = new double[4];
+        for (int i = 0; i < notas.length; i++) {
+            System.out.println("Informe a nota número " + (i + 1) + " do aluno");
+            notas[i] = scanner.nextDouble();
         }
 
-        media = total/4;
+        System.out.println("A média do(a) aluno(a) " + nome + " é " + media(notas));
+    }
 
-        System.out.println("A média do(a) aluno(a) " + nome + " é " + media);
+    public static double media(double... notas) {
+        if (notas.length == 0) {
+            return 0;
+        }
+        double total = 0;
+        for (double nota : notas) {
+            total += nota;
+        }
+        return total / notas.length;
     }
 }
